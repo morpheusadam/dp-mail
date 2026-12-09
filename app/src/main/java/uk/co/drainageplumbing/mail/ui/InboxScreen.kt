@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -71,8 +72,13 @@ fun InboxScreen(vm: MainViewModel) {
                     modifier = Modifier.fillMaxSize()
                 ) {
                     val list = vm.visibleMails()
+                    val listState = rememberLazyListState()
+                    // New tab/folder: start at the top. New mail on top: follow it if the user was near the top.
+                    LaunchedEffect(vm.tab, vm.folder) { listState.scrollToItem(0) }
+                    val topKey = list.firstOrNull()?.let { it.folder + it.uid }
+                    LaunchedEffect(topKey) { if (listState.firstVisibleItemIndex <= 3) listState.scrollToItem(0) }
                     if (list.isEmpty() && !vm.loading) EmptyState(vm)
-                    else LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
+                    else LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 96.dp)) {
                         items(list, key = { it.folder + it.uid }) { m ->
                             SwipeRow(vm, m)
                             HorizontalDivider(Modifier.padding(start = 76.dp), color = MaterialTheme.colorScheme.outlineVariant)
