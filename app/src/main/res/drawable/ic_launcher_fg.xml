@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- envelope body -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M30,38h48a4,4 0,0 1,4 4v28a4,4 0,0 1,-4 4h-48a4,4 0,0 1,-4 -4v-28a4,4 0,0 1,4 -4z" />
+    <!-- flap -->
+    <path android:fillColor="#00000000" android:strokeColor="#1E2233" android:strokeWidth="3.5"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M29,41 L54,58 L79,41" />
+    <!-- water drop badge -->
+    <path android:fillColor="#2F7BF5"
+        android:pathData="M78,26 C78,26 70,35 70,40.5 A8,8 0,0 0,86 40.5 C86,35 78,26 78,26z" />
+</vector>

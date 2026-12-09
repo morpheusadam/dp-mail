@@ -1,0 +1,19 @@
+# D&P Mail
+
+Android mail client for the self-hosted `info@drainage-plumbing.co.uk` mailbox.
+
+- Sign in with the mailbox account (IMAP 993 / SMTP 465, SSL)
+- Instant notifications (IMAP IDLE foreground service) + 15-minute background check as a safety net
+- High-priority alerts for **Checkatrade** emails and **important** emails (keywords + VIP senders, editable in Settings)
+- Priority / Other tabs, Checkatrade view, folders, search, swipe to read/archive, star
+- Read HTML mail (remote images optional), attachments, reply / reply all / forward, compose
+
+## Build
+
+```
+export ANDROID_HOME=<sdk> JAVA_HOME=<jdk17+>
+./gradlew assembleDebug
+# signed release: DPMAIL_KS_PASS=... DPMAIL_KEYSTORE=/path/dpmail.jks ./gradlew assembleRelease
+```
+
+Kotlin, Jetpack Compose (Material 3), Jakarta Mail, WorkManager. minSdk 26, targetSdk 35.
