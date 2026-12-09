@@ -52,7 +52,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     var folders by mutableStateOf<List<FolderInfo>>(emptyList())
     var folder by mutableStateOf("INBOX")
-    var tab by mutableStateOf(Tab.PRIORITY)
+    var tab by mutableStateOf(Tab.ALL)
     var mails by mutableStateOf<List<MailSummary>>(emptyList())
     var loading by mutableStateOf(false)
     var error by mutableStateOf<String?>(null)
@@ -125,7 +125,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     // ---------- lists ----------
     fun selectFolder(f: String) {
         folder = f
-        tab = if (f == "INBOX") Tab.PRIORITY else Tab.ALL
+        tab = Tab.ALL
         mails = emptyList()
         refresh()
     }
