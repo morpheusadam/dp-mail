@@ -18,7 +18,7 @@ object MailChecker {
             val r = c.newSince(store.lastUid, store.uidValidity)
             store.uidValidity = r.uidValidity
             store.lastUid = r.maxUid
-            if (!r.baseline && r.mails.isNotEmpty()) Notifier.notifyMails(ctx, r.mails, store.notifyAll)
+            if (!r.baseline && r.mails.isNotEmpty()) Notifier.notifyMails(ctx, r.mails, store.notifyMode)
             r.mails.size
         } finally {
             if (client == null) c.close()

@@ -32,7 +32,7 @@ fun SettingsScreen(vm: MainViewModel) {
     val ctx = LocalContext.current
     val s = vm.store
     var livePush by remember { mutableStateOf(s.livePush) }
-    var notifyAll by remember { mutableStateOf(s.notifyAll) }
+    var notifyMode by remember { mutableStateOf(s.notifyMode) }
     var remote by remember { mutableStateOf(s.remoteImages) }
     var keywords by remember { mutableStateOf(s.keywords) }
     var vips by remember { mutableStateOf(s.vipSenders) }
@@ -65,8 +65,21 @@ fun SettingsScreen(vm: MainViewModel) {
             Toggle(Icons.Outlined.Bolt, "Instant notifications", "Keeps a live connection so new mail arrives in seconds", livePush) {
                 livePush = it; vm.setLivePush(it)
             }
-            Toggle(Icons.Outlined.NotificationsActive, "Notify for every email", "Off: only Checkatrade and important emails", notifyAll) {
-                notifyAll = it; s.notifyAll = it
+            Text("Notify me for", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, top = 8.dp))
+            listOf(
+                Triple("all", "All emails", "Every new email in the inbox"),
+                Triple("important", "Checkatrade + personal & important", "Checkatrade jobs, VIP senders and important keywords"),
+                Triple("checkatrade", "Checkatrade only", "Only Checkatrade job emails"),
+            ).forEach { (key, title, sub) ->
+                Row(Modifier.fillMaxWidth().clickable { notifyMode = key; s.notifyMode = key }.padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = notifyMode == key, onClick = { notifyMode = key; s.notifyMode = key })
+                    Column(Modifier.padding(start = 4.dp)) {
+                        Text(title, fontSize = 15.sp)
+                        Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
             }
             if (!batteryOk) Item(Icons.Outlined.BatteryAlert, "Allow running in background", "Recommended so notifications are never delayed") {
                 requestBattery(ctx); batteryOk = ignoringBattery(ctx)

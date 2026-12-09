@@ -78,10 +78,16 @@ object Notifier {
     }
 
     @android.annotation.SuppressLint("MissingPermission")
-    fun notifyMails(ctx: Context, mails: List<MailSummary>, notifyAll: Boolean) {
+    fun notifyMails(ctx: Context, mails: List<MailSummary>, mode: String) {
         if (!canPost(ctx)) return
         val nmc = NotificationManagerCompat.from(ctx)
-        val shown = mails.filter { it.category != Category.NORMAL || notifyAll }
+        val shown = mails.filter {
+            when (mode) {
+                "all" -> true
+                "checkatrade" -> it.category == Category.CHECKATRADE
+                else -> it.category != Category.NORMAL
+            }
+        }
         for (m in shown.take(8)) {
             val ch = when (m.category) {
                 Category.CHECKATRADE -> CH_CHECKATRADE
@@ -142,7 +148,7 @@ object Notifier {
             preview = "This is a test notification from D&P Mail.", dateMillis = System.currentTimeMillis(),
             seen = false, flagged = false, hasAttachment = false, category = Category.CHECKATRADE,
         )
-        notifyMails(ctx, listOf(sample), notifyAll = false)
+        notifyMails(ctx, listOf(sample), "all")
     }
 
     fun cancel(ctx: Context, uid: Long) = NotificationManagerCompat.from(ctx).cancel(idFor(uid))

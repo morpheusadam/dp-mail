@@ -75,16 +75,17 @@ class AccountStore(ctx: Context) {
         get() = prefs.getBoolean("livePush", true)
         set(v) = prefs.edit().putBoolean("livePush", v).apply()
 
-    var notifyAll: Boolean
-        get() = prefs.getBoolean("notifyAll", false)
-        set(v) = prefs.edit().putBoolean("notifyAll", v).apply()
+    /** "all", "important" (Checkatrade + personal/important) or "checkatrade". */
+    var notifyMode: String
+        get() = prefs.getString("notifyMode", null) ?: if (prefs.getBoolean("notifyAll", false)) "all" else "important"
+        set(v) = prefs.edit().putString("notifyMode", v).apply()
 
     var keywords: String
         get() = prefs.getString("keywords", null) ?: Defaults.KEYWORDS
         set(v) = prefs.edit().putString("keywords", v).apply()
 
     var vipSenders: String
-        get() = prefs.getString("vips", null) ?: ""
+        get() = prefs.getString("vips", null) ?: "support@drainage-plumbing.co.uk"
         set(v) = prefs.edit().putString("vips", v).apply()
 
     var remoteImages: Boolean
