@@ -17,3 +17,15 @@ export ANDROID_HOME=<sdk> JAVA_HOME=<jdk17+>
 ```
 
 Kotlin, Jetpack Compose (Material 3), Jakarta Mail, WorkManager. minSdk 26, targetSdk 35.
+
+<!-- jala:footer:start -->
+---
+
+### Connect & support
+
+- Website: [bineret.com](https://bineret.com)
+- Telegram: [@Bineretweb](https://t.me/Bineretweb)
+- GitHub: [@morpheusadam](https://github.com/morpheusadam)
+
+If this project is useful to you, a star helps other people find it.
+<!-- jala:footer:end -->
