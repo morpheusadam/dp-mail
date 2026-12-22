@@ -73,7 +73,7 @@ fun LoginScreen(vm: MainViewModel) {
             Spacer(Modifier.height(18.dp))
             Text("D&P Mail", color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(6.dp))
-            Text("Drainage & Plumbing business email", color = Color(0xFFB4B8C7), fontSize = 14.sp)
+            Text("Business email", color = Color(0xFFB4B8C7), fontSize = 14.sp)
         }
         Surface(
             Modifier.fillMaxSize(),

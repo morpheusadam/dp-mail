@@ -19,7 +19,7 @@ object Defaults {
     const val HOST = "srv1778906.hstgr.cloud"
     const val IMAP_PORT = 993
     const val SMTP_PORT = 465
-    const val EMAIL_HINT = "info@drainage-plumbing.co.uk"
+    const val EMAIL_HINT = "you@example.com"
     const val KEYWORDS = "urgent, emergency, quote, enquiry, inquiry, booking, job request, new job, lead, call out, callout, complaint, invoice, payment, blocked, leak, flood, local services"
 }
 
@@ -85,7 +85,7 @@ class AccountStore(ctx: Context) {
         set(v) = prefs.edit().putString("keywords", v).apply()
 
     var vipSenders: String
-        get() = prefs.getString("vips", null) ?: "support@drainage-plumbing.co.uk"
+        get() = prefs.getString("vips", null) ?: ""
         set(v) = prefs.edit().putString("vips", v).apply()
 
     var remoteImages: Boolean
