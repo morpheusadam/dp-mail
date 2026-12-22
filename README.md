@@ -1,6 +1,6 @@
 # D&P Mail
 
-Android mail client for the self-hosted `info@drainage-plumbing.co.uk` mailbox.
+Lightweight Android mail client (Kotlin) for one self-hosted business mailbox (IMAP/SMTP), with in-app updates from GitHub Releases.
 
 - Sign in with the mailbox account (IMAP 993 / SMTP 465, SSL)
 - Instant notifications (IMAP IDLE foreground service) + 15-minute background check as a safety net
